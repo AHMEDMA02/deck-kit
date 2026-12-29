@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+import { pathToFileURL } from 'node:url';
+const [, , file, out, query] = process.argv;
+const b = await chromium.launch({ channel: 'msedge', headless: true });
+const p = await (await b.newContext({ viewport: { width: 1920, height: 1080 } })).newPage();
+p.on('pageerror', (e) => console.log('[pageerror]', e.message));
+await p.goto(pathToFileURL(file).href + (query || '') + '#/1', { waitUntil: 'load' });
+await p.waitForTimeout(3500);
+await p.emulateMedia({ media: 'print' });
+await p.pdf({ path: out, preferCSSPageSize: true, printBackground: true });
+console.log('pdf written');
+await b.close();

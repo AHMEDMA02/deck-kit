@@ -1,0 +1,202 @@
+/* =====================================================================
+   Pack: tactical. A night operations map. Olive-black ground with a
+   flat-topped hex grid, one brass accent (focus, numerals, rules), a
+   condensed uppercase display face, crop-mark corners and a mono status
+   line. Motion is one-shot and plays each time a slide becomes current:
+   a radar ping lights the hex grid from the centre, a brass scan line
+   sweeps down, corner marks close in, titles are uncovered left to right.
+   Enemy red (--foe) and ally green (--ally) are available to custom slides.
+   ===================================================================== */
+[data-pack="tactical"] {
+  --font-display: "Bricolage Grotesque", "Inter Tight", system-ui, sans-serif;
+  --font-text: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-chrome: "JetBrains Mono", ui-monospace, monospace;
+  --r-surface: 0px; --r-control: 2px; --r-pill: 2px;
+  --pad-top: 150px; --pad-bottom: 120px; --pad-x: 120px;
+  --notch: 22px;
+  --hex-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='69.282' viewBox='0 0 120 69.282'%3E%3Cpath d='M0 34.641L20 0H60L80 34.641L60 69.282H20ZM80 34.641H120' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  --hex-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='27.713' viewBox='0 0 48 27.713'%3E%3Cpath d='M0 13.856L8 0H24L32 13.856L24 27.713H8ZM32 13.856H48' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+}
+[data-pack="tactical"]:not([data-theme="light"]) {
+  --frame: oklch(0.17 calc(0.011 * var(--nk)) var(--hn));
+  --raised: oklch(0.215 calc(0.013 * var(--nk)) var(--hn));
+  --raised-2: oklch(0.255 calc(0.014 * var(--nk)) var(--hn));
+  --sunken: oklch(0.14 calc(0.01 * var(--nk)) var(--hn));
+  --line: oklch(0.34 calc(0.014 * var(--nk)) var(--hn));
+  --line-strong: oklch(0.46 calc(0.016 * var(--nk)) var(--hn));
+  --ink: oklch(0.955 0.012 90);
+  --ink-2: oklch(0.83 0.02 95);
+  --ink-3: oklch(0.71 0.022 100);
+  --grid-ink: oklch(0.85 0.04 95 / 0.07);
+  --foe: oklch(0.66 0.2 27);
+  --ally: oklch(0.7 0.15 152);
+}
+[data-pack="tactical"][data-theme="light"] {
+  --frame: oklch(0.955 0.018 88);
+  --raised: oklch(0.935 0.022 88);
+  --raised-2: oklch(0.905 0.026 88);
+  --sunken: oklch(0.925 0.02 88);
+  --line: oklch(0.82 0.03 90);
+  --line-strong: oklch(0.66 0.035 95);
+  --ink: oklch(0.22 0.025 115);
+  --ink-2: oklch(0.36 0.025 112);
+  --ink-3: oklch(0.45 0.025 110);
+  --grid-ink: oklch(0.35 0.04 110 / 0.09);
+  --foe: oklch(0.52 0.2 27);
+  --ally: oklch(0.48 0.13 152);
+}
+
+/* ---------- Ground: hex grid + vignette (static), ping + scan (one-shot) ---------- */
+[data-pack="tactical"] .frame {
+  background-color: var(--frame);
+  background-image: radial-gradient(120% 90% at 50% 45%, transparent 55%, oklch(0 0 0 / 0.32) 100%);
+}
+[data-pack="tactical"][data-theme="light"] .frame { background-image: radial-gradient(120% 90% at 50% 45%, transparent 60%, oklch(0.5 0.05 90 / 0.14) 100%); }
+[data-pack="tactical"] .frame > .fi { isolation: isolate; }
+[data-pack="tactical"] .frame > .fi::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--grid-ink);
+  -webkit-mask: var(--hex-url) 0 0 / 120px 69.282px repeat; mask: var(--hex-url) 0 0 / 120px 69.282px repeat;
+}
+[data-pack="tactical"] .frame > .fi::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 180px; z-index: 6; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, oklch(0.78 0.14 var(--ha) / 0.10) 70%, oklch(0.82 0.15 var(--ha) / 0.55) 99%, transparent);
+  opacity: 0; translate: 0 -200px;
+}
+/* Crop-mark corners: chrome draws top-left and bottom-right, the frame's ping layer the other two */
+[data-pack="tactical"] .chrome { font: 500 19px/1 var(--font-chrome); color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+[data-pack="tactical"] .chrome::before, [data-pack="tactical"] .chrome::after {
+  content: ""; position: absolute; width: 34px; height: 34px; border: 0 solid var(--sel);
+}
+[data-pack="tactical"] .chrome::before { left: 44px; top: 44px; border-width: 3px 0 0 3px; }
+[data-pack="tactical"] .chrome::after { right: 44px; bottom: 44px; border-width: 0 3px 3px 0; }
+[data-pack="tactical"] .chrome .ch-sec { display: block; left: var(--pad-x); top: 62px; }
+[data-pack="tactical"] .chrome .ch-sec::before { content: ""; display: inline-block; width: 16px; height: 14px; margin-right: 14px; vertical-align: -1px; background: var(--sel); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+[data-pack="tactical"] .chrome .ch-slug { display: inline; color: var(--sel-text); }
+[data-pack="tactical"] .chrome .ch-n { display: block; right: var(--pad-x); top: 62px; color: var(--ink-2); }
+[data-pack="tactical"] .chrome .ch-total { color: var(--ink-3); }
+[data-pack="tactical"] .chrome .ch-deck { display: block; left: var(--pad-x); bottom: 60px; }
+[data-pack="tactical"] .chrome .ch-who { display: block; right: calc(var(--pad-x) + 10px); bottom: 60px; }
+
+/* ---------- Type ---------- */
+[data-pack="tactical"] .ft { font-weight: 800; font-size: 80px; font-stretch: 75%; letter-spacing: -0.01em; line-height: 0.98; text-transform: uppercase; }
+[data-pack="tactical"] .ft b { color: var(--sel-text); font-weight: 800; }
+[data-pack="tactical"] .L-title { padding-bottom: 18px; background: linear-gradient(var(--sel), var(--sel)) 0 100% / 96px 4px no-repeat; }
+[data-pack="tactical"] .lead { font-size: 34px; color: var(--ink-2); line-height: 1.3; }
+[data-pack="tactical"] .label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 20px; }
+[data-pack="tactical"] .L-foot { font: 700 36px/1.2 var(--font-display); font-stretch: 85%; letter-spacing: -0.005em; border-top: 1px solid var(--line-strong); padding-top: 22px; }
+[data-pack="tactical"] .L-foot::before { content: ""; display: inline-block; width: 22px; height: 19px; margin-right: 18px; background: var(--sel); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+
+/* Lists: hexagon bullets, the revealed line takes a brass bar */
+[data-pack="tactical"] .L-points > li { padding-left: 54px; font-size: 34px; transition-property: opacity, translate, color; }
+[data-pack="tactical"] .L-points > li::before { left: 4px; top: 0.36em; width: 24px; height: 21px; border-radius: 0; rotate: none; background: var(--sel); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+[data-pack="tactical"] .L-mini > li::before { border-radius: 0; rotate: none; background: var(--sel); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+[data-pack="tactical"] .has-focus .L-points > li:not(.is-focus) { color: var(--ink-3); }
+
+/* Surfaces: notched plates with a brass top rule */
+[data-pack="tactical"] .panel {
+  background: linear-gradient(color-mix(in oklch, var(--raised) 88%, transparent), color-mix(in oklch, var(--raised) 70%, transparent));
+  border: 1px solid var(--line); border-top: 3px solid var(--sel); border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+}
+[data-pack="tactical"] .is-focus.panel { background: color-mix(in oklch, var(--sel) 12%, var(--raised)); border-color: var(--sel); }
+[data-pack="tactical"] .L-card-ic { border-radius: 0; background: transparent; color: var(--sel-text); border: 0; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: color-mix(in oklch, var(--sel) 18%, transparent); }
+[data-pack="tactical"] .L-card-h, [data-pack="tactical"] .L-node-h, [data-pack="tactical"] .L-side-h, [data-pack="tactical"] .L-panel-h { font-family: var(--font-display); font-weight: 750; font-stretch: 80%; text-transform: uppercase; letter-spacing: 0; }
+[data-pack="tactical"] .L-card-h { font-size: 38px; }
+[data-pack="tactical"] .L-node-h { font-size: 34px; }
+[data-pack="tactical"] .L-vs { color: var(--sel-text); font-family: var(--font-display); font-stretch: 75%; }
+[data-pack="tactical"] .L-arrow { color: var(--sel-text); }
+[data-pack="tactical"] .chip { border-radius: 2px; font-family: var(--font-mono); font-size: 22px; }
+[data-pack="tactical"] .tag { border-radius: 2px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+[data-pack="tactical"] .tag.ghost { box-shadow: inset 0 0 0 1px var(--line-strong); }
+[data-pack="tactical"] .code { border-radius: 0; background: oklch(0.13 0.012 var(--hn)); border-left: 3px solid var(--sel); }
+[data-pack="tactical"][data-theme="light"] .code { background: var(--sunken); }
+[data-pack="tactical"] .L-tr > .k { font-family: var(--font-mono); font-weight: 600; font-size: 27px; color: var(--sel-text); }
+[data-pack="tactical"] .L-th { border-bottom: 2px solid var(--sel); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+[data-pack="tactical"] .L-tr.is-focus { background: var(--sel-soft); }
+[data-pack="tactical"] .L-ph { border-radius: 0; }
+[data-pack="tactical"] .L-imgwrap .L-ph.has-img img, [data-pack="tactical"] .L-aside .L-ph.has-img img { box-shadow: 0 0 0 1px var(--line-strong), 0 30px 60px -30px oklch(0 0 0 / 0.7); }
+
+/* ---------- Title ---------- */
+[data-pack="tactical"] .L-hero-wrap { top: 210px; }
+[data-pack="tactical"] .L-hero-1 { font-weight: 800; font-stretch: 75%; letter-spacing: -0.01em; line-height: 0.86; text-transform: uppercase; }
+[data-pack="tactical"] .L-hero-2 { font-weight: 700; font-stretch: 78%; text-transform: uppercase; color: var(--sel-text); letter-spacing: 0; }
+[data-pack="tactical"] .L-hero-sub { margin-top: 48px; font-size: 34px; max-width: 980px; }
+[data-pack="tactical"] .L-meta { border-top: 1px solid var(--line-strong); }
+[data-pack="tactical"] .L-meta dt { text-transform: uppercase; letter-spacing: 0.08em; color: var(--sel-text); }
+[data-pack="tactical"] .L-meta dd { font-size: 27px; }
+[data-pack="tactical"] .frame[data-layout="title"] .chrome { display: block; }
+[data-pack="tactical"] .frame[data-layout="title"] .chrome > span { display: none; }
+
+/* ---------- Section opener: outlined numeral, radar sweep ---------- */
+[data-pack="tactical"] .L-sec-art { display: none; }
+[data-pack="tactical"] .L-sec-num { display: block; position: absolute; right: 120px; top: 110px; font: 800 320px/0.8 var(--font-display); font-stretch: 75%; color: transparent; -webkit-text-stroke: 3px var(--sel); letter-spacing: -0.02em; }
+[data-pack="tactical"] .L-sec-title { top: 400px; font-weight: 800; font-stretch: 75%; letter-spacing: -0.01em; line-height: 0.88; text-transform: uppercase; max-width: 1680px; white-space: nowrap; }
+[data-pack="tactical"] .L-sec-line { top: auto; bottom: 330px; width: 1100px; font-size: 38px; }
+[data-pack="tactical"] .L-sec-model { display: none; }
+[data-pack="tactical"] .L-sec-concepts { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: var(--pad-bottom); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 24px; }
+[data-pack="tactical"] .L-sec-concepts li { display: grid; gap: 8px; align-content: start; padding: 22px 26px; border: 1px solid var(--line); border-top: 3px solid var(--sel); background: color-mix(in oklch, var(--raised) 75%, transparent); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+[data-pack="tactical"] .L-sec-concepts b { font: 750 32px/1.1 var(--font-display); font-stretch: 80%; text-transform: uppercase; }
+[data-pack="tactical"] .L-sec-concepts span { font: 400 24px/1.35 var(--font-text); color: var(--ink-2); }
+[data-pack="tactical"] .frame[data-layout="section"] > .fi { background: conic-gradient(from var(--sweep, 0deg) at 82% 30%, transparent 0deg, oklch(0.78 0.14 var(--ha) / 0) 300deg, oklch(0.78 0.14 var(--ha) / 0.16) 359deg, transparent 360deg); }
+
+/* ---------- Agenda ---------- */
+[data-pack="tactical"] .L-ag-hint { display: none; }
+[data-pack="tactical"] .L-ag-title { font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: 150px; line-height: 0.88; }
+[data-pack="tactical"] .L-ag-panel { border-radius: 0; box-shadow: none; background: color-mix(in oklch, var(--raised) 80%, transparent); border: 1px solid var(--line); border-top: 3px solid var(--sel); }
+[data-pack="tactical"] .L-ag-head { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+[data-pack="tactical"] .L-ag-row { border-radius: 0; font-family: var(--font-display); font-stretch: 85%; font-weight: 650; font-size: 34px; }
+[data-pack="tactical"] .L-ag-row .n { font-family: var(--font-mono); color: var(--sel-text); }
+[data-pack="tactical"] .L-ag-row.is-selected, [data-pack="tactical"] .L-ag-row.is-core { box-shadow: inset 4px 0 0 var(--sel); }
+
+/* ---------- Numbers, quotes, conclusions ---------- */
+[data-pack="tactical"] .L-stat-n { font-weight: 800; font-stretch: 75%; letter-spacing: -0.01em; color: var(--sel-text); }
+[data-pack="tactical"] .L-statc { border-left: 3px solid var(--sel); padding-left: 30px; }
+[data-pack="tactical"] .L-q { font-family: var(--font-display); font-weight: 700; font-stretch: 80%; font-size: 76px; line-height: 1.02; }
+[data-pack="tactical"] .L-tk-n { font-family: var(--font-mono); color: var(--sel-text); }
+[data-pack="tactical"] .L-tk-n::before { content: "0"; }
+[data-pack="tactical"] .L-tk-h { font-family: var(--font-display); font-weight: 750; font-stretch: 80%; text-transform: uppercase; }
+[data-pack="tactical"] .L-tl-h { font-weight: 750; font-stretch: 80%; text-transform: uppercase; }
+[data-pack="tactical"] .L-tl-dot i { border-radius: 0; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+[data-pack="tactical"] .L-qq { font-weight: 800; font-stretch: 75%; text-transform: uppercase; }
+[data-pack="tactical"] .L-st { font-family: var(--font-display); font-weight: 800; font-stretch: 78%; letter-spacing: -0.005em; line-height: 1; text-transform: uppercase; }
+[data-pack="tactical"] .L-st b { color: var(--sel-text); }
+[data-pack="tactical"] .L-st-by { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+[data-pack="tactical"] .L-cover-t { font-weight: 800; font-stretch: 75%; text-transform: uppercase; }
+
+/* =====================================================================
+   One-shot motion (plays on every arrival; final state is the base state,
+   so print, overview and phones show the finished slide).
+   ===================================================================== */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes tac-scan { 0% { opacity: 0; translate: 0 -200px; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; translate: 0 1100px; } }
+@keyframes tac-ping { 0% { clip-path: circle(0% at 50% 50%); background: oklch(0.8 0.14 var(--ha) / 0.4); } 70% { background: oklch(0.8 0.14 var(--ha) / 0.18); } 100% { clip-path: circle(75% at 50% 50%); background: var(--grid-ink); } }
+@keyframes tac-corner-a { from { translate: 40px 40px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes tac-corner-b { from { translate: -40px -40px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes tac-uncover { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
+@keyframes tac-rule { from { background-size: 0 4px; } to { background-size: 96px 4px; } }
+@keyframes tac-sweep { from { --sweep: -60deg; } to { --sweep: 300deg; } }
+@keyframes tac-num { from { opacity: 0; translate: 0 60px; -webkit-text-stroke-color: transparent; } to { opacity: 1; translate: 0 0; } }
+@keyframes tac-plate { 0% { box-shadow: inset 0 0 0 0 transparent; } 30% { box-shadow: inset 0 0 0 2px var(--sel); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-pack="tactical"] .frame.is-incoming > .fi::before { clip-path: circle(0% at 50% 50%); }
+  [data-pack="tactical"] .frame.is-current > .fi::before { animation: tac-ping 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  [data-pack="tactical"] .frame.is-current > .fi::after { animation: tac-scan 1300ms cubic-bezier(0.5, 0, 0.3, 1) 120ms both; }
+  [data-pack="tactical"] .frame.is-current .chrome::before { animation: tac-corner-a 520ms var(--ease-out) both; }
+  [data-pack="tactical"] .frame.is-current .chrome::after { animation: tac-corner-b 520ms var(--ease-out) both; }
+  [data-pack="tactical"] .frame.is-incoming :is(.L-title, .L-hero-1, .L-sec-title, .L-qq, .L-ag-title, .L-st) { clip-path: inset(-10% 100% -10% 0); }
+  [data-pack="tactical"] .frame.is-current :is(.L-title, .L-hero-1, .L-sec-title, .L-qq, .L-ag-title, .L-st) { animation: tac-uncover 760ms cubic-bezier(0.65, 0, 0.25, 1) 80ms both; }
+  [data-pack="tactical"] .frame.is-current .L-hero-2 { animation: tac-uncover 700ms cubic-bezier(0.65, 0, 0.25, 1) 420ms both; }
+  [data-pack="tactical"] .frame.is-current .L-title { animation: tac-uncover 760ms cubic-bezier(0.65, 0, 0.25, 1) 80ms both, tac-rule 600ms var(--ease-out) 700ms both; }
+  [data-pack="tactical"] .frame.is-current[data-layout="section"] > .fi { animation: tac-sweep 2600ms cubic-bezier(0.3, 0, 0.3, 1) 100ms both; }
+  [data-pack="tactical"] .frame.is-current .L-sec-num { animation: tac-num 900ms var(--ease-out) 200ms both; }
+  [data-pack="tactical"] [data-step].on.panel { animation: tac-plate 900ms var(--ease-out) both; }
+}
+
+/* Phones: the plates and corner marks stay, the giant numeral steps back */
+:root.mode-flow[data-pack="tactical"] .L-sec-num { position: static; font-size: 120px; }
+:root.mode-flow[data-pack="tactical"] .L-sec-title { white-space: normal; }
+:root.mode-flow[data-pack="tactical"] .L-sec-concepts { position: static; grid-auto-flow: row; margin-top: 24px; }
+:root.mode-flow[data-pack="tactical"] .L-ag-title { font-size: var(--fs-display); }

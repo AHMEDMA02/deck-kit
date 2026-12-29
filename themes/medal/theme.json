@@ -1,0 +1,13 @@
+{
+  "name": "Medal",
+  "summary": "The MEDAL vs goldMEDAL PowerPoint look: white slides, Calibri, navy titles, small spaced teal kickers, pale teal cards, navy title and closing slides. Light only.",
+  "fit": "data, databases, information systems, academic paper reviews built from a PowerPoint deck in teal and navy",
+  "stage": "slides",
+  "mode": "light",
+  "cursors": "off",
+  "folio": "plain",
+  "transition": "fade",
+  "timing": { "fade": 360 },
+  "hues": { "neutralHue": 205, "neutralTint": 0.6, "accentHue": 195, "peopleHues": [30, 150, 320, 90] },
+  "fonts": []
+}

@@ -1,0 +1,75 @@
+/* =====================================================================
+   Pack: poster. Colour-blocked and loud. Each section re-tints the whole
+   slide (the .retint frames recompute the neutral tokens from their own
+   hue, so contrast holds at any colour). Condensed Bricolage at 75% width,
+   giant numerals, generous rounded panels, push and wipe transitions.
+   ===================================================================== */
+[data-pack="poster"] {
+  --r-surface: 28px; --r-control: 16px;
+}
+/* Section colour: hues walk 64 degrees per section from the neutral hue. */
+[data-pack="poster"] .frame.retint { --hn: calc(var(--hn0, 280) + var(--sec) * 64); --nk: 7; }
+[data-pack="poster"]:not([data-theme="light"]) .frame.retint { --frame: oklch(0.255 calc(0.007 * var(--nk)) var(--hn)); }
+[data-pack="poster"][data-theme="light"] .frame.retint { --nk: 5; --frame: oklch(0.93 calc(0.008 * var(--nk)) var(--hn)); --raised: oklch(0.975 calc(0.003 * var(--nk)) var(--hn)); }
+
+/* Chrome: big section label bottom-left, folio bottom-right */
+[data-pack="poster"] .chrome { font: 700 22px/1 var(--font-text); color: var(--ink-2); }
+[data-pack="poster"] .chrome .ch-sec { display: block; left: var(--pad-x); bottom: 36px; }
+[data-pack="poster"] .chrome .ch-sec-n, [data-pack="poster"] .chrome .ch-sec-name { display: inline; }
+[data-pack="poster"] .chrome .ch-sec-n { margin-right: 12px; color: var(--ink); }
+[data-pack="poster"] .chrome .ch-n { display: block; right: var(--pad-x); bottom: 36px; font-family: var(--font-display); font-size: 26px; font-weight: 800; }
+[data-pack="poster"] .chrome .ch-total { color: var(--ink-3); font-weight: 600; }
+
+/* Type: condensed and heavy */
+[data-pack="poster"] .ft { font-weight: 800; font-size: 100px; font-stretch: 75%; letter-spacing: -0.035em; line-height: 0.92; }
+[data-pack="poster"] .ft b { color: var(--sel-text); font-weight: 800; }
+[data-pack="poster"] .lead { font-size: 38px; }
+[data-pack="poster"] .L-foot { border: 0; padding: 26px 34px; background: var(--ink); color: var(--frame); border-radius: var(--r-surface); font-stretch: 85%; font-weight: 750; }
+[data-pack="poster"] .L-foot b { color: inherit; }
+
+/* Lists: chunky round markers */
+[data-pack="poster"] .L-points > li { font-size: 37px; padding-left: 56px; }
+[data-pack="poster"] .L-points > li::before { rotate: none; border-radius: 50%; width: 22px; height: 22px; top: 0.42em; background: var(--sel); }
+[data-pack="poster"] .has-focus .L-points > li:not(.is-focus) { opacity: 0.5; }
+
+/* Surfaces */
+[data-pack="poster"] .panel { border: 0; background: var(--raised); }
+[data-pack="poster"] .is-focus.panel { background: var(--ink); color: var(--frame); }
+[data-pack="poster"] .is-focus.panel :is(.L-card-h, .L-card-t, .L-node-h, .L-node-t, .L-side-h, .L-side-t, li, b) { color: var(--frame); }
+[data-pack="poster"] .panel { transition-property: opacity, translate, scale, background-color; }
+[data-pack="poster"] .L-card-h, [data-pack="poster"] .L-node-h, [data-pack="poster"] .L-side-h { font-weight: 780; font-stretch: 80%; font-size: 42px; letter-spacing: -0.025em; }
+[data-pack="poster"] .L-card-ic { border-radius: 50%; background: var(--sel); color: var(--sel-ink); }
+[data-pack="poster"] .L-tr.is-focus > * { color: var(--ink); }
+[data-pack="poster"] .L-tr.is-focus { background: var(--raised); border-radius: 14px; }
+
+/* Title */
+[data-pack="poster"] .L-hero-1 { font-size: 320px !important; }
+[data-pack="poster"] .L-hero-2 { color: var(--sel-text); font-weight: 750; font-stretch: 78%; }
+
+/* Section opener: a giant numeral */
+[data-pack="poster"] .L-sec-art { display: none; }
+[data-pack="poster"] .L-sec-num { display: block; position: absolute; right: 40px; bottom: -110px; font: 800 760px/1 var(--font-display); font-stretch: 75%; letter-spacing: -0.06em; color: var(--raised-2); }
+[data-pack="poster"] .L-sec-title { top: 150px; z-index: 1; }
+[data-pack="poster"] .L-sec-line { top: auto; bottom: 360px; width: 760px; z-index: 1; color: var(--ink); }
+[data-pack="poster"] .L-sec-concepts { position: absolute; left: var(--pad-x); bottom: var(--pad-bottom); display: flex; flex-wrap: wrap; gap: 14px; max-width: 1000px; z-index: 1; }
+[data-pack="poster"] .L-sec-concepts li { padding: 14px 26px; border-radius: 999px; background: var(--ink); color: var(--frame); }
+[data-pack="poster"] .L-sec-concepts b { font: 700 28px/1.1 var(--font-text); }
+[data-pack="poster"] .L-sec-concepts span { display: none; }
+
+/* Agenda */
+[data-pack="poster"] .L-ag-head, [data-pack="poster"] .L-ag-hint { display: none; }
+[data-pack="poster"] .L-ag-title { font-size: 180px; font-weight: 800; font-stretch: 75%; }
+[data-pack="poster"] .L-ag-panel { background: none; border: 0; box-shadow: none; padding: 0; top: var(--pad-top); }
+[data-pack="poster"] .L-ag-row { height: 96px; font: 780 50px/1 var(--font-display); font-stretch: 80%; letter-spacing: -0.025em; color: var(--ink); border-radius: 18px; }
+[data-pack="poster"] .L-ag-row .ic { display: none; }
+[data-pack="poster"] .L-ag-row .n { font: 800 34px/1 var(--font-display); color: var(--sel-text); width: 2ch; }
+[data-pack="poster"] .L-ag-row.is-selected { background: var(--sel); color: var(--sel-ink); box-shadow: none; }
+[data-pack="poster"] .L-ag-row.is-selected .n { color: var(--sel-ink); }
+[data-pack="poster"] .L-ag-row.is-selected .tag { background: var(--sel-ink); color: var(--sel); }
+
+/* Numbers, quotes */
+[data-pack="poster"] .L-stat-n { font-size: 190px; font-stretch: 75%; font-weight: 800; color: var(--sel-text); }
+[data-pack="poster"] .L-q { font-weight: 800; font-stretch: 78%; font-size: 100px; line-height: 0.98; }
+[data-pack="poster"] .L-tk-n { font-size: 110px; font-stretch: 75%; }
+[data-pack="poster"] .L-qq { font-size: 300px; }
+[data-pack="poster"] .L-st { font-weight: 800; font-stretch: 75%; letter-spacing: -0.04em; line-height: 0.95; }

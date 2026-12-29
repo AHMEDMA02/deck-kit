@@ -1,0 +1,15 @@
+{
+  "name": "Swiss",
+  "summary": "International Typographic Style: one grotesque, huge tight headlines, a strict grid, white space and one red.",
+  "fit": "engineering, architecture, business strategy, management, economics, data, design theory, product reviews",
+  "stage": "slides",
+  "mode": "light",
+  "cursors": "off",
+  "transition": { "slide": "push", "section": "wipe" },
+  "timing": { "push": 620, "wipe": 700 },
+  "hues": { "neutralHue": 0, "neutralTint": 0, "accentHue": 27, "peopleHues": [250, 160, 320, 80] },
+  "fonts": [
+    { "family": "Inter Tight", "file": "InterTight-Variable.woff2", "descriptors": "font-weight: 100 900;" },
+    { "family": "Geist Mono", "file": "GeistMono-Variable.woff2", "descriptors": "font-weight: 100 900;" }
+  ]
+}

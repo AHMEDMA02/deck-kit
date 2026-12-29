@@ -1,0 +1,41 @@
+{
+  "name": "UDDI",
+  "summary": "The 'UDDI and Cloud-Native Service Discovery' PowerPoint look: warm paper slides, navy title, part and closing slides, Space Grotesk titles over Inter text, blue and orange icon tiles, white cards with hairline borders, mono code pills. Light only.",
+  "fit": "web services, distributed systems, networking and cloud talks rebuilt from that PowerPoint",
+  "stage": "slides",
+  "mode": "light",
+  "cursors": "off",
+  "folio": "plain",
+  "transition": "fade",
+  "timing": {
+    "fade": 340
+  },
+  "hues": {
+    "neutralHue": 250,
+    "neutralTint": 0.5,
+    "accentHue": 262,
+    "peopleHues": [
+      30,
+      150,
+      320,
+      90
+    ]
+  },
+  "fonts": [
+    {
+      "family": "Space Grotesk",
+      "file": "SpaceGrotesk-Variable.woff2",
+      "descriptors": "font-weight: 300 700;"
+    },
+    {
+      "family": "Inter",
+      "file": "Inter-Variable.woff2",
+      "descriptors": "font-weight: 100 900;"
+    },
+    {
+      "family": "JetBrains Mono",
+      "file": "JetBrainsMono-Variable.woff2",
+      "descriptors": "font-weight: 100 800;"
+    }
+  ]
+}

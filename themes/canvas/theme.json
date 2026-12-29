@@ -1,0 +1,15 @@
+{
+  "name": "Cooperative Canvas",
+  "summary": "Square artboards on a dot-grid canvas; the camera flies between them; named cursors point at what you reveal.",
+  "fit": "software, product, design, collaboration, tools, team projects, UX",
+  "stage": "canvas",
+  "mode": "dark",
+  "cursors": "point",
+  "transition": "fly",
+  "hues": { "neutralHue": 260, "neutralTint": 1, "accentHue": 252, "peopleHues": [330, 158, 100, 42] },
+  "fonts": [
+    { "family": "Bricolage Grotesque", "file": "BricolageGrotesque-Variable-latin.woff2", "descriptors": "font-weight: 200 800; font-stretch: 75% 100%;" },
+    { "family": "Geist", "file": "Geist-Variable.woff2", "descriptors": "font-weight: 100 900;" },
+    { "family": "Geist Mono", "file": "GeistMono-Variable.woff2", "descriptors": "font-weight: 100 900;" }
+  ]
+}

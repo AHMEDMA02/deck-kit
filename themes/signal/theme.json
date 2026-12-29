@@ -1,0 +1,15 @@
+{
+  "name": "Signal",
+  "summary": "An operations console: near-black, monospace headlines, a phosphor accent, corner brackets, a status line and a fine grid.",
+  "fit": "cybersecurity, digital forensics, networks, systems, DevOps, cloud, CTF, incident reports, low-level programming",
+  "stage": "slides",
+  "mode": "dark",
+  "cursors": "off",
+  "transition": { "slide": "fade", "section": "wipe" },
+  "timing": { "fade": 260, "wipe": 520 },
+  "hues": { "neutralHue": 200, "neutralTint": 0.8, "accentHue": 145, "peopleHues": [200, 60, 300, 20] },
+  "fonts": [
+    { "family": "JetBrains Mono", "file": "JetBrainsMono-Variable.woff2", "descriptors": "font-weight: 100 800;" },
+    { "family": "Geist", "file": "Geist-Variable.woff2", "descriptors": "font-weight: 100 900;" }
+  ]
+}

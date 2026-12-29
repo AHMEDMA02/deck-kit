@@ -1,0 +1,70 @@
+/* =====================================================================
+   Pack: medal. The look of the MEDAL vs goldMEDAL PowerPoint deck, kept
+   as it is: white 16:9 slides, Calibri, a small letter-spaced teal kicker
+   over a bold navy title, pale teal (bg2) cards, navy title and closing
+   slides (tone: 'navy'). The PowerPoint theme colours are exposed as
+   --m-* so drawn scenes use the deck's own palette. Light only: T keeps
+   the same palette.
+   Slides are `custom` scenes drawn in the deck's own coordinates:
+   a 1920 × 1080 SVG where 1 inch = 192 units (`.mz`).
+   ===================================================================== */
+html[data-pack="medal"], html[data-pack="medal"][data-theme] {
+  color-scheme: light;
+  --m-tx1: #15262E; --m-bg1: #FFFFFF; --m-tx2: #0E4A5A; --m-bg2: #EAF2F3;
+  --m-accent1: #0E7C86; --m-accent2: #C8991A; --m-accent3: #C0392B;
+  --m-accent4: #7FB8BC; --m-accent5: #8A9AA1; --m-accent6: #2E8B6A; --m-redsoft: #FADBD8;
+  --font-display: Calibri, Carlito, "Segoe UI", system-ui, sans-serif;
+  --font-text: Calibri, Carlito, "Segoe UI", system-ui, sans-serif;
+  --font-chrome: Calibri, Carlito, "Segoe UI", system-ui, sans-serif;
+  --pad-x: 96px; --pad-top: 115px; --pad-bottom: 96px;
+  --r-surface: 12px; --r-control: 8px;
+  --canvas: #DDE6E8; --frame: #FFFFFF; --raised: #EAF2F3; --raised-2: #DCE9EB; --sunken: #F3F7F8;
+  --line: #CFDEE0; --line-strong: #8A9AA1;
+  --ink: #15262E; --ink-2: #3E525A; --ink-3: #6E8088;
+  --sel: #0E7C86; --sel-text: #0E7C86; --sel-soft: #EAF2F3; --sel-ink: #FFFFFF;
+  --foe: #C0392B; --ally: #0E7C86;
+}
+
+/* Navy slides (title, closing) */
+[data-pack="medal"] .frame[data-tone="navy"] { --frame: #0E4A5A; background: #0E4A5A; }
+[data-pack="medal"] .frame[data-tone="navy"] .ft { color: #FFFFFF; }
+[data-pack="medal"] .frame[data-tone="navy"] .mk { color: var(--m-accent2); }
+[data-pack="medal"] .frame[data-tone="navy"] .chrome .ch-n b { color: var(--m-accent4); }
+
+/* Chrome: only the folio, bottom right: "x / total" */
+[data-pack="medal"] .chrome { font: 400 24px/1 var(--font-chrome); }
+[data-pack="medal"] .chrome .ch-n { display: block; right: var(--pad-x); bottom: 40px; }
+[data-pack="medal"] .chrome .ch-n b { color: var(--m-accent5); }
+[data-pack="medal"] .chrome .ch-total { display: inline; color: var(--m-accent5); }
+
+/* Kicker + title, at the PowerPoint placeholders (0.5", 0.3" / 0.6") */
+[data-pack="medal"] .mk {
+  position: absolute; left: var(--pad-x); top: 58px; height: 54px; display: flex; align-items: center;
+  font: 700 29px/1 var(--font-text); letter-spacing: 5.3px; text-transform: uppercase; color: var(--m-accent1);
+  z-index: 2;
+}
+[data-pack="medal"] .ft { font: 700 80px/1.2 var(--font-display); letter-spacing: 0; color: var(--m-tx2); font-stretch: normal; }
+[data-pack="medal"] .ft b { color: var(--m-accent1); font-weight: 700; }
+
+/* Custom scene slides: header and scene are positioned on the 1920 × 1080 frame */
+[data-pack="medal"]:not(.mode-flow) .frame[data-layout="custom"] .fi { padding: 0; }
+[data-pack="medal"]:not(.mode-flow) .L-custom .L-head { position: absolute; left: var(--pad-x); top: 115px; z-index: 2; }
+[data-pack="medal"]:not(.mode-flow) .L-custom .L-body { position: absolute; inset: 0; display: block; }
+[data-pack="medal"]:not(.mode-flow) .mz { position: absolute; inset: 0; }
+[data-pack="medal"] .mz .wz-svg { width: 100%; height: 100%; }
+[data-pack="medal"].mode-flow .mk { position: static; height: auto; margin-bottom: 12px; }
+
+/* Text boxes inside scenes (foreignObject) */
+.mz .tb { box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: visible;
+  font-family: var(--font-text); line-height: 1.2; color: var(--m-tx1); }
+.mz .tb p { margin: 0; white-space: pre-wrap; text-wrap: pretty; }
+.mz .tb.ctr { justify-content: center; } .mz .tb.b { justify-content: flex-end; }
+
+/* Build-up slides: a slower, plain fade (500 ms) for data-step items in scenes */
+[data-pack="medal"] .mz [data-step], [data-pack="medal"] .mz [data-step-out] {
+  transition-property: opacity; transition-duration: 500ms; transition-timing-function: ease;
+}
+[data-pack="medal"] .mz [data-step]:not(.on) { translate: none; }
+[data-pack="medal"] .mz [data-step-out]:not(.on) { transition-duration: 500ms; }
+/* an entrance that waits for the exits of the same click */
+[data-pack="medal"] .mz [data-step].on.after { transition-delay: 500ms; }

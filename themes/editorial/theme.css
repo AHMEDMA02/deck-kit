@@ -1,0 +1,122 @@
+/* =====================================================================
+   Pack: editorial. A printed feature story. Light serif display (Fraunces),
+   a quiet sans for text, warm paper, hairline rules, running heads and
+   folios. Emphasis in titles turns italic and takes the accent. No boxes:
+   structure comes from rules and columns, like a magazine page.
+   ===================================================================== */
+[data-pack="editorial"] {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-text: "Instrument Sans", "Geist", system-ui, sans-serif;
+  --font-chrome: "Instrument Sans", system-ui, sans-serif;
+  --r-surface: 0px; --r-control: 2px;
+  --pad-top: 128px; --pad-bottom: 104px; --pad-x: 128px;
+}
+[data-pack="editorial"][data-theme="light"] {
+  --frame: oklch(0.972 calc(0.009 * var(--nk)) var(--hn));
+  --raised: oklch(0.948 calc(0.011 * var(--nk)) var(--hn));
+  --raised-2: oklch(0.925 calc(0.012 * var(--nk)) var(--hn));
+  --sunken: oklch(0.955 calc(0.010 * var(--nk)) var(--hn));
+  --line: oklch(0.80 calc(0.012 * var(--nk)) var(--hn));
+}
+[data-pack="editorial"]:not([data-theme="light"]) {
+  --frame: oklch(0.205 calc(0.010 * var(--nk)) var(--hn));
+}
+
+/* Running head and folio */
+[data-pack="editorial"] .chrome::before {
+  content: ""; position: absolute; left: var(--pad-x); right: var(--pad-x); top: 72px; height: 1px; background: var(--ink);
+  opacity: 0.85;
+}
+[data-pack="editorial"] .chrome .ch-deck { display: block; left: var(--pad-x); top: 38px; font: italic 400 24px/1 var(--font-display); color: var(--ink-2); }
+[data-pack="editorial"] .chrome .ch-sec { display: block; right: var(--pad-x); top: 40px; }
+[data-pack="editorial"] .chrome .ch-sec-name { display: inline; text-transform: uppercase; letter-spacing: 0.14em; font-size: 20px; font-weight: 600; color: var(--ink-2); }
+[data-pack="editorial"] .chrome .ch-n { display: block; right: var(--pad-x); bottom: 44px; font: 400 26px/1 var(--font-display); color: var(--ink-2); }
+[data-pack="editorial"] .chrome .ch-total { display: none; }
+[data-pack="editorial"] .frame[data-layout="section"] .chrome,
+[data-pack="editorial"] .frame[data-layout="statement"] .chrome::before { display: none; }
+
+/* Type */
+[data-pack="editorial"] .ft { font-weight: 380; font-size: 88px; line-height: 1.02; letter-spacing: -0.02em; font-stretch: normal; }
+[data-pack="editorial"] .ft b, [data-pack="editorial"] .L-hero b, [data-pack="editorial"] .L-st b { font-style: italic; font-weight: inherit; color: var(--sel-text); }
+[data-pack="editorial"] .lead { font-family: var(--font-display); font-weight: 340; font-size: 40px; line-height: 1.3; color: var(--ink-2); letter-spacing: -0.005em; }
+[data-pack="editorial"] .label { font-family: var(--font-text); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; font-size: 20px; }
+[data-pack="editorial"] .L-head { gap: 26px; }
+[data-pack="editorial"] .L-foot { font: italic 400 42px/1.2 var(--font-display); border-top: 1px solid var(--ink); padding-top: 26px; letter-spacing: -0.01em; }
+
+/* Lists: a short accent rule instead of a bullet */
+[data-pack="editorial"] .L-points > li { padding-left: 64px; font-size: 36px; }
+[data-pack="editorial"] .L-points > li::before { left: 0; top: 0.68em; width: 36px; height: 2px; rotate: none; border-radius: 0; background: var(--sel); }
+[data-pack="editorial"] .L-mini > li::before { rotate: none; width: 14px; height: 2px; top: 0.72em; background: var(--ink-3); }
+[data-pack="editorial"] .has-focus .L-points > li:not(.is-focus) { color: var(--ink-3); }
+[data-pack="editorial"] .L-points > li, [data-pack="editorial"] .L-tk > li { transition-property: opacity, translate, color; }
+
+/* Surfaces become columns separated by rules */
+[data-pack="editorial"] .panel { background: transparent; border: 0; border-top: 1px solid var(--ink); border-radius: 0; }
+[data-pack="editorial"] .L-card { padding: 28px 8px 0 0; }
+[data-pack="editorial"] .L-grid { column-gap: 56px; row-gap: 48px; }
+[data-pack="editorial"] .L-card-ic { width: auto; height: auto; background: none !important; color: var(--sel-text) !important; font-size: 36px; justify-content: start; margin: 0; }
+[data-pack="editorial"] .L-card-h, [data-pack="editorial"] .L-node-h, [data-pack="editorial"] .L-side-h, [data-pack="editorial"] .L-panel-h { font-family: var(--font-display); font-weight: 450; letter-spacing: -0.01em; }
+[data-pack="editorial"] .L-card-h { font-size: 38px; }
+[data-pack="editorial"] .L-side { padding: 30px 0 0; }
+[data-pack="editorial"] .L-split-row { gap: 64px; }
+[data-pack="editorial"] .L-vs { font: italic 400 40px/1 var(--font-display); color: var(--sel-text); }
+[data-pack="editorial"] .L-node { padding: 28px 8px 0 0; }
+[data-pack="editorial"] .L-arrow { color: var(--sel-text); }
+[data-pack="editorial"] .is-focus.panel { box-shadow: inset 0 3px 0 var(--sel); }
+[data-pack="editorial"] .tag.ghost { box-shadow: none; padding-left: 0; color: var(--ink-3); font-style: italic; font-family: var(--font-display); font-weight: 400; font-size: 22px; }
+[data-pack="editorial"] .chip { border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); padding-left: 0; padding-right: 0; }
+[data-pack="editorial"] .code { border-radius: 0; border-width: 1px 0; background: transparent; }
+[data-pack="editorial"] .L-tr > .k { font-family: var(--font-display); font-weight: 500; font-size: 31px; }
+[data-pack="editorial"] .L-th { border-bottom: 1px solid var(--ink); }
+[data-pack="editorial"] .L-tr.is-focus > * { color: var(--ink); }
+
+/* Title page: a magazine cover line */
+[data-pack="editorial"] .L-hero-wrap { top: 200px; }
+[data-pack="editorial"] .L-hero-1 { font-weight: 300; font-stretch: normal; letter-spacing: -0.04em; line-height: 0.86; margin-left: -8px; }
+[data-pack="editorial"] .L-hero-2 { font-weight: 300; font-style: italic; font-stretch: normal; letter-spacing: -0.02em; color: var(--sel-text); margin-top: 28px; }
+[data-pack="editorial"] .L-hero-sub { font-family: var(--font-display); font-weight: 340; margin-top: 56px; }
+[data-pack="editorial"] .L-meta { border-top: 1px solid var(--ink); }
+[data-pack="editorial"] .L-meta dt { font-family: var(--font-text); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; font-size: 20px; }
+[data-pack="editorial"] .L-meta dd { font-family: var(--font-display); font-weight: 400; }
+[data-pack="editorial"] .frame[data-layout="title"]::before {
+  content: ""; position: absolute; left: var(--pad-x); right: var(--pad-x); top: 96px; height: 6px;
+  border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); z-index: 1;
+}
+
+/* Section opener: a chapter page */
+[data-pack="editorial"] .L-sec-art { display: none; }
+[data-pack="editorial"] .L-sec-num { display: block; position: absolute; left: var(--pad-x); top: 150px; font: italic 300 300px/0.8 var(--font-display); color: var(--sel-text); letter-spacing: -0.04em; }
+[data-pack="editorial"] .L-sec-title { left: 620px; top: 170px; max-width: 1170px; font-weight: 350; font-stretch: normal; letter-spacing: -0.035em; line-height: 0.92; }
+[data-pack="editorial"] .L-sec-line { left: 620px; top: auto; bottom: 330px; width: 1000px; font: italic 340 44px/1.28 var(--font-display); }
+[data-pack="editorial"] .L-sec-concepts { position: absolute; left: 620px; right: var(--pad-x); bottom: var(--pad-bottom); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 48px; border-top: 1px solid var(--ink); padding-top: 24px; }
+[data-pack="editorial"] .L-sec-concepts li { display: grid; gap: 6px; align-content: start; }
+[data-pack="editorial"] .L-sec-concepts b { font: 500 30px/1.15 var(--font-display); }
+[data-pack="editorial"] .L-sec-concepts span { font: 400 23px/1.35 var(--font-text); color: var(--ink-2); }
+
+/* Agenda: a table of contents */
+[data-pack="editorial"] .L-ag-head, [data-pack="editorial"] .L-ag-hint { display: none; }
+[data-pack="editorial"] .L-ag-title { font-size: 150px; font-weight: 300; font-style: italic; }
+[data-pack="editorial"] .L-ag-panel { background: none; border: 0; box-shadow: none; padding: 0; top: var(--pad-top); width: 940px; border-top: 1px solid var(--ink); border-radius: 0; }
+[data-pack="editorial"] .L-ag-row { height: 84px; border-radius: 0; border-bottom: 1px solid var(--line); font: 400 38px/1 var(--font-display); color: var(--ink); padding: 0 4px; }
+[data-pack="editorial"] .L-ag-row .ic { display: none; }
+[data-pack="editorial"] .L-ag-row .n { font: italic 400 30px/1 var(--font-display); color: var(--ink-3); width: 2ch; }
+[data-pack="editorial"] .L-ag-row.is-selected { background: none; box-shadow: inset 0 -3px 0 var(--sel); }
+[data-pack="editorial"] .L-ag-row.is-selected .n { color: var(--sel-text); }
+
+/* Numbers, quotes, conclusions */
+[data-pack="editorial"] .L-stat-n { font-weight: 300; font-stretch: normal; font-size: 150px; letter-spacing: -0.04em; font-variant-numeric: oldstyle-nums proportional-nums; }
+[data-pack="editorial"] .L-statc { border-top: 1px solid var(--ink); padding-top: 28px; }
+[data-pack="editorial"] .L-q { font-weight: 330; font-style: italic; font-size: 82px; line-height: 1.1; letter-spacing: -0.02em; text-indent: -0.42em; }
+[data-pack="editorial"] .L-q::before { content: "\201C"; color: var(--sel-text); }
+[data-pack="editorial"] .L-q-s { font-weight: 380; font-style: italic; }
+[data-pack="editorial"] .L-tk-n { font: italic 300 96px/1 var(--font-display); }
+[data-pack="editorial"] .L-tk-h { font-family: var(--font-display); font-weight: 450; }
+[data-pack="editorial"] .has-focus .L-tk > li:not(.is-focus) { opacity: 0.55; }
+[data-pack="editorial"] .L-tl-h { font-weight: 400; font-stretch: normal; }
+[data-pack="editorial"] .L-tl-card { background: var(--frame); border: 0; border-top: 1px solid var(--ink); }
+[data-pack="editorial"] .L-tl-axis { height: 1px; background: var(--ink-3); }
+[data-pack="editorial"] .L-qq { font-weight: 300; font-style: italic; font-stretch: normal; letter-spacing: -0.04em; }
+[data-pack="editorial"] .L-st { font-weight: 330; letter-spacing: -0.03em; line-height: 1.1; }
+[data-pack="editorial"] .L-st-by { font: italic 400 32px/1.3 var(--font-display); color: var(--ink-2); }
+[data-pack="editorial"] .L-cover-t { font-weight: 330; letter-spacing: -0.03em; }
+[data-pack="editorial"] .L-cover-img img { filter: grayscale(0.35) contrast(1.04); }

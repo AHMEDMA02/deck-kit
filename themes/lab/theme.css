@@ -1,0 +1,91 @@
+/* =====================================================================
+   Pack: lab. A research seminar. Book serif headlines (Source Serif 4),
+   a precise sans for text, white page with an accent band at the top,
+   an author/institution footer, numbered sections ("2.") and progressive
+   focus: the point being discussed is full ink, the others recede.
+   ===================================================================== */
+[data-pack="lab"] {
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "Instrument Sans", "Geist", system-ui, sans-serif;
+  --font-chrome: "Instrument Sans", system-ui, sans-serif;
+  --r-surface: 8px; --r-control: 6px;
+  --pad-top: 120px; --pad-bottom: 112px;
+}
+[data-pack="lab"][data-theme="light"] { --frame: oklch(0.995 0.001 var(--hn)); --raised: oklch(0.965 calc(0.006 * var(--nk)) var(--hn)); }
+
+/* Chrome: accent band, author footer, section and folio */
+[data-pack="lab"] .chrome { font-size: 20px; font-weight: 500; }
+[data-pack="lab"] .chrome::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--sel); }
+[data-pack="lab"] .chrome::after { content: ""; position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 80px; height: 1px; background: var(--line); }
+[data-pack="lab"] .chrome .ch-who { display: block; left: var(--pad-x); bottom: 40px; }
+[data-pack="lab"] .chrome .ch-sec { display: block; left: 50%; translate: -50% 0; bottom: 40px; }
+[data-pack="lab"] .chrome .ch-sec-n, [data-pack="lab"] .chrome .ch-sec-name { display: inline; }
+[data-pack="lab"] .chrome .ch-sec-n:not(:empty)::after { content: ". "; }
+[data-pack="lab"] .chrome .ch-sec-n { color: var(--sel-text); font-weight: 650; }
+[data-pack="lab"] .chrome .ch-n { display: block; right: var(--pad-x); bottom: 40px; }
+[data-pack="lab"] .chrome .ch-total { color: var(--ink-3); }
+
+/* Type */
+[data-pack="lab"] .ft { font-weight: 600; font-size: 76px; letter-spacing: -0.02em; line-height: 1.06; font-stretch: normal; }
+[data-pack="lab"] .ft b { color: var(--sel-text); font-weight: 600; }
+[data-pack="lab"] .lead { font-size: 36px; }
+[data-pack="lab"] .label { font-family: var(--font-text); font-weight: 600; letter-spacing: 0.02em; }
+[data-pack="lab"] .L-foot { font: 600 38px/1.25 var(--font-display); letter-spacing: -0.015em; border: 0; padding: 22px 28px; background: var(--sel-soft); border-radius: var(--r-surface); }
+
+/* Lists: small accent squares; progressive focus */
+[data-pack="lab"] .L-points > li { font-size: 35px; }
+[data-pack="lab"] .L-points > li::before { rotate: none; border-radius: 2px; width: 12px; height: 12px; background: var(--sel); }
+[data-pack="lab"] .has-focus .L-points > li:not(.is-focus),
+[data-pack="lab"] .has-focus .L-tk > li:not(.is-focus) { opacity: 0.6; }
+[data-pack="lab"] .has-focus .L-card:not(.is-focus), [data-pack="lab"] .has-focus .L-node:not(.is-focus), [data-pack="lab"] .has-focus .L-side:not(.is-focus) { opacity: 0.65; }
+[data-pack="lab"] .is-focus.panel { box-shadow: 0 0 0 2px var(--sel); }
+[data-pack="lab"] .L-mini > li::before { rotate: none; border-radius: 1px; }
+
+/* Surfaces */
+[data-pack="lab"] .panel { background: var(--raised); border: 0; }
+[data-pack="lab"] .L-card-ic { background: var(--frame); color: var(--sel-text); }
+[data-pack="lab"] .L-card-h, [data-pack="lab"] .L-node-h, [data-pack="lab"] .L-side-h, [data-pack="lab"] .L-panel-h, [data-pack="lab"] .L-tk-h { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+[data-pack="lab"] .L-tr > .k { font-family: var(--font-display); font-size: 31px; }
+[data-pack="lab"] .L-th > * { font-family: var(--font-text); font-weight: 650; }
+[data-pack="lab"] .L-tr.is-focus { background: var(--sel-soft); }
+[data-pack="lab"] .L-caption::before { content: "Figure. "; font-weight: 700; color: var(--ink-2); }
+[data-pack="lab"] .L-ph { border-style: solid; border-width: 1px; }
+[data-pack="lab"] .L-stat-s { font-style: italic; text-transform: none; }
+
+/* Title */
+[data-pack="lab"] .L-hero-1 { font-weight: 650; font-stretch: normal; letter-spacing: -0.035em; line-height: 0.92; }
+[data-pack="lab"] .L-hero-2 { font-weight: 400; font-style: normal; font-stretch: normal; letter-spacing: -0.02em; color: var(--ink-2); }
+[data-pack="lab"] .L-meta dt { font-family: var(--font-text); font-weight: 600; }
+[data-pack="lab"] .frame[data-layout="title"]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 24px; background: var(--sel); z-index: 1; }
+
+/* Section opener: "2. Methods" */
+[data-pack="lab"] .L-sec-art { display: none; }
+[data-pack="lab"] .L-sec-num { display: block; position: absolute; left: var(--pad-x); top: 250px; font: 600 110px/1 var(--font-display); color: var(--sel-text); }
+[data-pack="lab"] .L-sec-num:not(:empty)::after { content: "."; }
+[data-pack="lab"] .L-sec-title { left: 330px; top: 250px; font-size: 140px !important; font-weight: 600; font-stretch: normal; letter-spacing: -0.03em; line-height: 0.95; }
+[data-pack="lab"] .L-sec-line { left: 330px; top: 440px; width: 1100px; }
+[data-pack="lab"] .L-sec-concepts { position: absolute; left: 330px; right: var(--pad-x); top: 600px; gap: 18px; counter-reset: sc; }
+[data-pack="lab"] .L-sec-concepts li { counter-increment: sc; display: grid; grid-template-columns: 70px 340px 1fr; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+[data-pack="lab"] .L-sec-concepts li::before { content: counter(sc, lower-alpha) ")"; font: 600 26px/1 var(--font-display); color: var(--sel-text); }
+[data-pack="lab"] .L-sec-concepts b { font: 600 32px/1.15 var(--font-display); }
+[data-pack="lab"] .L-sec-concepts span { font: 400 27px/1.35 var(--font-text); color: var(--ink-2); }
+
+/* Agenda: an outline */
+[data-pack="lab"] .L-ag-head, [data-pack="lab"] .L-ag-hint { display: none; }
+[data-pack="lab"] .L-ag-title { font-weight: 600; }
+[data-pack="lab"] .L-ag-panel { background: none; border: 0; box-shadow: none; padding: 0; top: var(--pad-top); }
+[data-pack="lab"] .L-ag-row { height: 84px; font: 500 36px/1 var(--font-display); color: var(--ink); }
+[data-pack="lab"] .L-ag-row .ic { display: none; }
+[data-pack="lab"] .L-ag-row .n { font: 600 32px/1 var(--font-display); color: var(--sel-text); width: 2ch; }
+[data-pack="lab"] .L-ag-row .n::after { content: "."; }
+
+/* Numbers, quotes */
+[data-pack="lab"] .L-stat-n { font-weight: 600; font-stretch: normal; letter-spacing: -0.03em; color: var(--sel-text); }
+[data-pack="lab"] .L-q { font-weight: 500; font-style: italic; letter-spacing: -0.015em; font-size: 68px; }
+[data-pack="lab"] .L-tk-n { font-family: var(--font-display); font-weight: 600; }
+[data-pack="lab"] .L-tl-h { font-weight: 600; font-stretch: normal; }
+[data-pack="lab"] .L-qq { font-weight: 650; font-stretch: normal; letter-spacing: -0.035em; }
+[data-pack="lab"] .L-st { font-weight: 550; letter-spacing: -0.025em; line-height: 1.12; }
+
+[data-pack="lab"] .L-ag-title { font-size: 120px; }
+[data-pack="lab"] .L-qa-q { font-size: 72px; }

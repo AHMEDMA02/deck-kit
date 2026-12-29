@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "deck-kit/themes/swiss/theme.css"
+        ],
+        "createdAt": "2026-11-09T08:11:17.899Z",
+        "reason": "Claude: false positive, both flagged rules set border-radius: 0; thick top rules are the Swiss pack's grid language, not a rounded card"
+      }
+    ]
+  }
+}

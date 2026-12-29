@@ -1,0 +1,30 @@
+<div id="dots" aria-hidden="true"></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+<main id="viewport" aria-roledescription="presentation canvas">
+  <div id="world"></div>
+</main>
+<div id="ov-labels" aria-hidden="true"></div>
+<header class="hud hud-top" aria-label="People in this file">
+  <div id="avatars"></div>
+</header>
+<footer class="hud hud-bottom">
+  <button class="hud-btn" id="layers-pill" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="layers-pop"></button>
+  <div class="hud-right">
+    <button class="hud-btn" type="button" data-act="overview" aria-label="Overview (O)"></button>
+    <button class="hud-btn" type="button" data-act="notes" aria-label="Speaker notes (S)"></button>
+    <button class="hud-btn" type="button" data-act="help" aria-label="Keyboard shortcuts (?)"></button>
+    <button class="hud-btn" type="button" data-act="prev" aria-label="Previous (Left arrow)"></button>
+    <span class="hud-count" id="counter" aria-hidden="true"></span>
+    <button class="hud-btn" type="button" data-act="next" aria-label="Next (Right arrow)"></button>
+  </div>
+</footer>
+<div id="progress" aria-hidden="true"></div>
+<nav id="layers-pop" hidden aria-label="Sections"></nav>
+<aside id="notes" aria-label="Speaker notes" aria-hidden="true">
+  <div class="notes-main"><div class="notes-title" id="notes-title"></div><div class="notes-body" id="notes-body"></div></div>
+  <div class="notes-side" id="notes-side"></div>
+</aside>
+<div id="help" hidden role="dialog" aria-modal="false" aria-labelledby="help-title">
+  <div class="help-card" id="help-card"></div>
+</div>
+<div id="sr-live" class="sr-only" aria-live="polite"></div>

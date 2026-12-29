@@ -1,0 +1,16 @@
+{
+  "name": "Tactical",
+  "summary": "A night operations map: olive-black ground, a brass accent, a hex grid under every slide, condensed stencil headlines, crop-mark corners, and a scan sweep plus radar ping on each slide.",
+  "fit": "wargaming, defence, military planning, simulation, GIS, strategy games, operations research, crisis exercises",
+  "stage": "slides",
+  "mode": "dark",
+  "cursors": "off",
+  "transition": { "slide": "rise", "section": "wipe" },
+  "timing": { "rise": 560, "wipe": 640 },
+  "hues": { "neutralHue": 112, "neutralTint": 1.6, "accentHue": 78, "peopleHues": [150, 27, 230, 300] },
+  "fonts": [
+    { "family": "Bricolage Grotesque", "file": "BricolageGrotesque-Variable-latin.woff2", "descriptors": "font-weight: 200 800; font-stretch: 75% 100%;" },
+    { "family": "Inter Tight", "file": "InterTight-Variable.woff2", "descriptors": "font-weight: 100 900;" },
+    { "family": "JetBrains Mono", "file": "JetBrainsMono-Variable.woff2", "descriptors": "font-weight: 100 800;" }
+  ]
+}

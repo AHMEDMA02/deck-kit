@@ -1,0 +1,16 @@
+{
+  "name": "Lab",
+  "summary": "A research talk: clean white, a book serif for headlines, figure-style captions, an author footer and progressive focus.",
+  "fit": "scientific research, thesis defence, medicine, biology, physics, mathematics, academic seminars, literature reviews",
+  "stage": "slides",
+  "mode": "light",
+  "cursors": "off",
+  "transition": "fade",
+  "timing": { "fade": 380 },
+  "hues": { "neutralHue": 240, "neutralTint": 0.6, "accentHue": 255, "peopleHues": [30, 150, 320, 90] },
+  "fonts": [
+    { "family": "Source Serif 4", "file": "SourceSerif4-Variable.woff2", "descriptors": "font-weight: 200 900;" },
+    { "family": "Instrument Sans", "file": "InstrumentSans-Variable.woff2", "descriptors": "font-weight: 400 700; font-stretch: 75% 100%;" },
+    { "family": "Geist Mono", "file": "GeistMono-Variable.woff2", "descriptors": "font-weight: 100 900;" }
+  ]
+}

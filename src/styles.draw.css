@@ -1,0 +1,232 @@
+/* =====================================================================
+   DRAWN SCENES (src/draw.js): pictograms + the motion classes.
+   Final state is the default; .is-incoming hides, .is-current plays.
+   Motion classes (delay --d, duration --t):
+     a-up a-left a-right a-fade a-pop  entrances (ease-out)
+     a-draw     stroke draws itself (needs pathLength="100")
+     a-grow     scales up from the bottom · a-growx from the left (bars)
+     a-flash    flashes then rests at --o (default 0.16)
+     a-spend    full → 0.2 (used up) · a-hide full → 0.35 (concealed)
+     a-w        full → --w (weighting) · a-drain bar 1 → 0.28
+     a-spin     rotates to --r · a-needle gauge swing · a-scan sweep line
+     a-curtain  cover that uncovers left → right
+   Colours come from the pack tokens only; --foe/--ally fall back when a
+   pack does not define them. Only transform, opacity, clip and stroke
+   offsets animate; nothing loops; reduced motion shows the final state.
+   ===================================================================== */
+.wz { min-height: 0; position: relative;
+  --wz-foe: var(--foe, oklch(0.62 0.2 27)); --wz-ally: var(--ally, oklch(0.62 0.14 152));
+  --lc-grass: oklch(0.6 0.07 112); --lc-forest: oklch(0.43 0.07 150); --lc-forest-d: oklch(0.36 0.07 152);
+  --lc-built: oklch(0.72 0.02 80); --lc-water: oklch(0.56 0.08 230); --lc-road: oklch(0.92 0.02 90); }
+.wz-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wz text { font-kerning: normal; }
+.wz .tk { font: 600 20px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; fill: var(--ink-3); }
+.wz .tk.s { fill: var(--sel-text); }
+.wz .tk.g { fill: var(--wz-ally); }
+.wz .th { font: 800 40px var(--font-display); font-stretch: 78%; text-transform: uppercase; fill: var(--ink); letter-spacing: 0.01em; }
+.wz .ts { font: 450 24px var(--font-text); fill: var(--ink-2); }
+.wz .tn { font: 800 92px var(--font-display); font-stretch: 75%; fill: var(--sel-text); font-variant-numeric: tabular-nums; }
+.wz .tc { font: 600 22px var(--font-mono); fill: var(--sel-text); }
+.wz .hl { fill: var(--sel-text); font-weight: 650; }
+.wz .mid { text-anchor: middle; } .wz .end { text-anchor: end; }
+.wz .dim55 { opacity: 0.55; }
+
+/* shared marks */
+.wz .box { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
+.wz .rule { stroke: var(--line-strong); stroke-width: 1.2; }
+.wz .dim { stroke: var(--ink-3); stroke-width: 1.5; fill: none; }
+.wz .track { fill: var(--sunken); stroke: var(--line); stroke-width: 1; }
+.wz .fill.sel { fill: var(--sel); } .wz .fill.foe { fill: var(--wz-foe); }
+.wz .chip { fill: color-mix(in oklch, var(--raised) 88%, transparent); stroke: var(--line-strong); stroke-width: 1.2; }
+.wz .chip.on { fill: color-mix(in oklch, var(--sel) 12%, var(--raised)); stroke: color-mix(in oklch, var(--sel) 55%, var(--line)); }
+.wz .hx-cell { fill: var(--raised-2); stroke: var(--line-strong); stroke-width: 1.2; }
+.wz .hx-cell.on { fill: color-mix(in oklch, var(--sel) 22%, var(--raised-2)); stroke: var(--sel); }
+.wz .hx-cell.heavy { fill: color-mix(in oklch, var(--lc-forest) 70%, var(--raised-2)); }
+.wz .hx-cell.road { fill: color-mix(in oklch, var(--sel) 26%, var(--raised-2)); stroke: color-mix(in oklch, var(--sel) 60%, var(--line)); }
+.wz .hx-me { fill: var(--sel); stroke: var(--sel); stroke-width: 2; }
+.wz .hx-out { fill: none; stroke: var(--sel); stroke-width: 4; stroke-linejoin: round; }
+.wz .nbl, .wz .lead { stroke: var(--sel); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+.wz .lead { stroke-width: 1.6; stroke-opacity: 0.75; }
+.wz .plan { fill: none; stroke: var(--sel); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+.wz .arw path { fill: none; stroke: var(--sel); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.wz .arw-s { fill: none; stroke: var(--sel); stroke-width: 3; }
+.wz .pt { stroke: var(--frame); stroke-width: 3; }
+.wz .pt.ally { fill: var(--wz-ally); } .wz .pt.foe { fill: var(--wz-foe); } .wz .pt.sel { fill: var(--sel); }
+.wz .px { fill: var(--sel); opacity: 0.16; }
+.wz .hpath { fill: color-mix(in oklch, var(--sel) 40%, transparent); stroke: var(--sel); stroke-width: 3; }
+
+/* units (APP-6 style) */
+.wz .u-fr { stroke-width: 3; }
+.wz .u-fr.ally { fill: color-mix(in oklch, var(--wz-ally) 18%, var(--frame)); stroke: var(--wz-ally); }
+.wz .u-fr.foe { fill: color-mix(in oklch, var(--wz-foe) 18%, var(--frame)); stroke: var(--wz-foe); }
+.wz .u-gl { fill: none; stroke-width: 3; stroke-linecap: round; }
+.wz .u-gl.ally { stroke: var(--wz-ally); } .wz .u-gl.foe { stroke: var(--wz-foe); }
+.wz .u-dot.ally { fill: var(--wz-ally); } .wz .u-dot.foe { fill: var(--wz-foe); }
+.wz .u.big .u-fr, .wz .u.big .u-gl { stroke-width: 6; }
+.wz .pole { stroke: var(--ink-3); stroke-width: 2; }
+.wz .ok-c { fill: color-mix(in oklch, var(--wz-ally) 20%, var(--frame)); stroke: var(--wz-ally); stroke-width: 2.5; }
+.wz .ok-m { fill: none; stroke: var(--wz-ally); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.wz .ko-c { fill: color-mix(in oklch, var(--wz-foe) 20%, var(--frame)); stroke: var(--wz-foe); stroke-width: 2.5; }
+.wz .ko-m { fill: none; stroke: var(--wz-foe); stroke-width: 3.5; stroke-linecap: round; }
+.wz .dep { fill: color-mix(in oklch, var(--sel) 20%, var(--frame)); stroke: var(--sel); stroke-width: 2.5; }
+.wz .dep-m { stroke: var(--sel); stroke-width: 3.5; stroke-linecap: round; }
+.wz .u-card { fill: color-mix(in oklch, var(--raised) 70%, transparent); stroke: var(--line); stroke-width: 1.2; }
+
+/* pictograms */
+.wz .pic { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.wz .tree path { fill: var(--lc-forest); stroke: color-mix(in oklch, var(--lc-forest) 70%, black); stroke-width: 1; }
+.wz .house rect, .wz .house path { fill: var(--lc-built); stroke: color-mix(in oklch, var(--lc-built) 60%, black); stroke-width: 1; }
+.wz .missile { fill: var(--sel); stroke: color-mix(in oklch, var(--sel) 60%, black); stroke-width: 1.2; }
+.wz .crate .pic, .wz g.pic rect { fill: color-mix(in oklch, var(--sel) 14%, transparent); }
+.wz .eye path { fill: color-mix(in oklch, var(--wz-foe) 16%, var(--frame)); stroke: var(--wz-foe); stroke-width: 3; }
+.wz .eye circle { fill: var(--wz-foe); }
+.wz .lock rect { fill: var(--sel); } .wz .lock path { fill: none; stroke: var(--sel); stroke-width: 5; }
+.wz .bolt { fill: var(--sel-ink); } .wz .bolt.on { fill: var(--sel); }
+.wz .flag path { stroke: var(--ink-2); stroke-width: 2.5; fill: none; }
+.wz .flag .flag-c { fill: var(--sel); stroke: none; }
+.wz .gain { fill: none; stroke: var(--wz-ally); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A · planning box */
+.wz .iso-top { fill: color-mix(in oklch, var(--sel) 22%, var(--raised)); stroke: var(--line-strong); stroke-width: 1.5; }
+.wz .iso-side { fill: var(--raised); stroke: var(--line); } .wz .iso-side.b { fill: var(--sunken); }
+.wz .contour { fill: none; stroke: color-mix(in oklch, var(--sel) 55%, var(--ink-3)); stroke-width: 1.6; stroke-dasharray: 100; vector-effect: non-scaling-stroke; }
+.wz .river { fill: none; stroke: var(--lc-water); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 100; }
+.wz g[transform^="matrix"] .river { stroke-width: 4; vector-effect: non-scaling-stroke; }
+.wz .screen { fill: var(--sunken); stroke: var(--line-strong); stroke-width: 3; }
+.wz .stand { fill: var(--raised); stroke: var(--line-strong); stroke-width: 2; }
+
+/* B */
+.wz .threat { fill: color-mix(in oklch, var(--wz-foe) 14%, transparent); stroke: var(--wz-foe); stroke-width: 2; stroke-dasharray: 6 6; }
+.wz .br { fill: none; stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 100; }
+.wz .dn { fill: var(--raised-2); stroke: var(--sel); stroke-width: 2.5; }
+.wz .a-drain { transform-box: fill-box; transform-origin: 0 50%; scale: 0.28 1; }
+
+/* D, G */
+.wz .layer { stroke: var(--frame); stroke-width: 1.5; }
+.wz .lgrid polygon { fill: none; stroke: oklch(0.12 0.01 110 / 0.45); stroke-width: 1.2; }
+
+/* H */
+.wz .cone { fill: color-mix(in oklch, var(--wz-foe) 14%, transparent); stroke: color-mix(in oklch, var(--wz-foe) 50%, transparent); stroke-width: 1.2; stroke-dasharray: 5 6; }
+.wz .gauge { fill: none; stroke: var(--line-strong); stroke-width: 16; }
+.wz .gauge.hot { stroke: color-mix(in oklch, var(--wz-foe) 70%, var(--line)); }
+.wz .needle { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.wz .needle-c { fill: var(--ink); }
+.wz .cb.ndvi { fill: oklch(0.62 0.12 140); } .wz .cb.built { fill: var(--lc-built); } .wz .cb.can { fill: var(--lc-forest); }
+.wz .road { fill: none; stroke: var(--lc-road); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+.wz .track-l { fill: none; stroke: var(--ink-3); stroke-width: 3; stroke-dasharray: 100; }
+.wz .bridge { fill: var(--sel); stroke: var(--frame); stroke-width: 2; }
+.wz .bridge-l { stroke: var(--sel-ink); stroke-width: 3; }
+.wz .lake { fill: var(--lc-water); opacity: 0.8; }
+.wz .ford { fill: none; stroke: var(--sel); stroke-width: 4; stroke-dasharray: 5 4; }
+
+/* J */
+.wz .tr { stroke: none; }
+.wz .tr.route { fill: color-mix(in oklch, var(--ink) 16%, var(--frame)); } .wz .tr.grass { fill: color-mix(in oklch, var(--lc-grass) 45%, var(--frame)); }
+.wz .tr.forest { fill: color-mix(in oklch, var(--lc-forest) 55%, var(--frame)); } .wz .tr.swamp { fill: color-mix(in oklch, var(--lc-water) 35%, var(--frame)); }
+.wz .lane-d { stroke: oklch(0 0 0 / 0.35); stroke-width: 2; }
+.wz .rl { stroke: var(--lc-road); stroke-width: 3; stroke-dasharray: 18 14; opacity: 0.5; }
+.wz .sw { fill: none; stroke: color-mix(in oklch, var(--lc-water) 70%, white); stroke-width: 2; opacity: 0.55; }
+.wz .gr { fill: none; stroke: color-mix(in oklch, var(--lc-grass) 80%, white); stroke-width: 2; opacity: 0.5; }
+.wz .tok { fill: var(--sel); stroke: var(--frame); stroke-width: 4; filter: drop-shadow(0 0 10px oklch(0.8 0.15 var(--ha) / 0.6)); }
+.wz .cost { font-size: 26px; fill: var(--ink); }
+.wz .wb { stroke: var(--line-strong); stroke-width: 3; } .wz .wl { stroke: var(--sel); stroke-width: 3.5; stroke-linecap: round; }
+.wz .wa { fill: none; stroke: var(--sel); stroke-width: 2; stroke-dasharray: 4 4; }
+
+/* K */
+.wz .slab-s { fill: var(--raised); stroke: var(--line-strong); stroke-width: 1.2; } .wz .slab-s.b { fill: var(--sunken); }
+.wz .slab-o polygon { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.wz .layer-o polygon, .wz .layer-o2 { fill: color-mix(in oklch, var(--sel) 7%, transparent); stroke: var(--sel); stroke-width: 2; stroke-dasharray: 10 7; }
+.wz .riser { stroke: var(--sel); stroke-width: 1.2; stroke-dasharray: 3 6; opacity: 0.6; }
+.wz .ctrl polygon { fill: color-mix(in oklch, var(--wz-ally) 32%, transparent); stroke: var(--wz-ally); stroke-width: 1.5; }
+.wz .fog polygon { fill: oklch(0.75 0.01 100 / 0.42); stroke: oklch(0.85 0.01 100 / 0.5); stroke-width: 1; }
+.wz .road-iso { fill: none; stroke: var(--lc-road); stroke-width: 5; stroke-dasharray: 100; }
+.wz .burst { fill: var(--wz-foe); stroke: oklch(0.85 0.15 60); stroke-width: 2; }
+
+/* L */
+.wz .vbox { fill: var(--sunken); stroke: var(--line-strong); stroke-width: 1.2; }
+.wz .ridge { fill: color-mix(in oklch, var(--lc-grass) 30%, var(--raised)); stroke: var(--line-strong); stroke-width: 1.5; }
+.wz .fire { fill: none; stroke: var(--sel); stroke-width: 3; stroke-dasharray: 100; stroke-linecap: round; }
+.wz .fire.arc { stroke-dasharray: 100; }
+.wz .boom { fill: oklch(0.8 0.16 60); opacity: 0; }
+.wz .rg { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.wz .sweep2 path { stroke: var(--sel); stroke-width: 3; }
+.wz .sweep2 .sweep-w { fill: color-mix(in oklch, var(--sel) 22%, transparent); stroke: none; }
+.wz .blip { fill: var(--wz-foe); }
+.wz .drone { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; }
+.wz .a-drone { translate: 250px 0; }
+.wz .sup { stroke: var(--sel); stroke-width: 2; stroke-dasharray: 4 6; opacity: 0.7; }
+.wz .depot { fill: color-mix(in oklch, var(--sel) 25%, var(--frame)); stroke: var(--sel); stroke-width: 3; }
+.wz .pkt { fill: var(--sel); filter: drop-shadow(0 0 6px oklch(0.8 0.15 var(--ha))); }
+
+/* M */
+.wz .lay-v { fill: color-mix(in oklch, var(--raised-2) 90%, transparent); stroke: var(--line-strong); stroke-width: 1.5; }
+.wz .lay-l { fill: none; stroke: var(--lc-road); stroke-width: 4; }
+.wz .lay-p { fill: var(--sel); }
+.wz .oc { fill: var(--raised-2); stroke: var(--sel); stroke-width: 2; }
+.wz .kern { fill: color-mix(in oklch, var(--sel) 18%, transparent); stroke: var(--sel); stroke-width: 3; }
+.wz .kc { fill: var(--raised); stroke: var(--line-strong); stroke-width: 1.2; }
+.wz .a-w { opacity: var(--w); }
+
+/* final states of "spent" things */
+.wz .a-spend { opacity: 0.2; }
+.wz .a-hide { opacity: 0.35; }
+.wz .a-curtain { fill: var(--sunken); transform-box: fill-box; transform-origin: 100% 50%; scale: 0 1; }
+.wz .a-scan { stroke: var(--sel); stroke-width: 5; opacity: 0; filter: drop-shadow(0 0 10px oklch(0.8 0.15 var(--ha))); }
+.wz .a-flash { opacity: var(--o, 0.16); }
+.wz :is(.a-pop, .a-grow, .a-growx) { transform-box: fill-box; transform-origin: center; }
+.wz .a-grow { transform-origin: 50% 100%; } .wz .a-growx { transform-origin: 0 50%; }
+.wz .a-draw { stroke-dasharray: 100; }
+
+/* phones (flow mode): the drawings scale with the width; keep labels legible */
+.mode-flow .wz-svg { min-width: 0; }
+
+@keyframes wz-up { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+@keyframes wz-left { from { opacity: 0; translate: -50px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes wz-right { from { opacity: 0; translate: 50px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes wz-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wz-pop { from { opacity: 0; scale: 0.4; } 70% { opacity: 1; scale: 1.06; } to { opacity: 1; scale: 1; } }
+@keyframes wz-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes wz-grow { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes wz-growx { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes wz-curtain { from { scale: 1 1; } to { scale: 0 1; } }
+@keyframes wz-scan { 0% { opacity: 1; translate: 0 0; } 90% { opacity: 1; } 100% { opacity: 0; translate: var(--x) 0; } }
+@keyframes wz-spend { from { opacity: 1; } to { opacity: 0.2; } }
+@keyframes wz-hide { from { opacity: 1; } to { opacity: 0.35; } }
+@keyframes wz-flash { 0% { opacity: 0; } 30% { opacity: 0.85; } 100% { opacity: var(--o, 0.16); } }
+@keyframes wz-w { from { opacity: 1; } to { opacity: var(--w); } }
+@keyframes wz-spin { from { rotate: 0deg; } to { rotate: var(--r); } }
+@keyframes wz-drain { from { scale: 1 1; } to { scale: 0.28 1; } }
+@keyframes wz-needle { 0% { rotate: 0deg; } 35% { rotate: 150deg; } 100% { rotate: 38deg; } }
+@keyframes wz-sweep { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes wz-drone { from { translate: 0 0; } to { translate: 250px 0; } }
+@keyframes wz-roadcell { from { fill: var(--raised-2); stroke: var(--line-strong); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-incoming .wz :is(.a-up, .a-fade, .a-pop, .a-left, .a-right, .a-flash) { opacity: 0; }
+  .is-incoming .wz .a-draw { stroke-dashoffset: 100; }
+  .is-incoming .wz .a-curtain { scale: 1 1; }
+  .is-current .wz .a-up { animation: wz-up var(--t, 620ms) var(--ease-out) var(--d, 0ms) both; }
+  .is-current .wz .a-left { animation: wz-left var(--t, 560ms) var(--ease-out) var(--d, 0ms) both; }
+  .is-current .wz .a-right { animation: wz-right var(--t, 560ms) var(--ease-out) var(--d, 0ms) both; }
+  .is-current .wz .a-fade { animation: wz-fade var(--t, 500ms) ease var(--d, 0ms) both; }
+  .is-current .wz .a-pop { animation: wz-pop var(--t, 460ms) var(--ease-out) var(--d, 0ms) both; }
+  .is-current .wz .a-draw { animation: wz-draw var(--t, 760ms) var(--ease-out) var(--d, 0ms) both; }
+  .is-current .wz .a-grow { animation: wz-grow var(--t, 700ms) var(--ease-out) var(--d, 0ms) both; }
+  .is-current .wz .a-growx { animation: wz-growx var(--t, 700ms) var(--ease-out) var(--d, 0ms) both; }
+  .is-current .wz .a-curtain { animation: wz-curtain var(--t, 1200ms) cubic-bezier(0.65, 0, 0.3, 1) var(--d, 0ms) both; }
+  .is-current .wz .a-scan { animation: wz-scan var(--t, 1200ms) cubic-bezier(0.65, 0, 0.3, 1) var(--d, 0ms) both; }
+  .is-current .wz .a-spend { animation: wz-spend 380ms ease var(--d, 0ms) both; }
+  .is-current .wz .a-hide { animation: wz-hide 900ms ease var(--d, 0ms) both; }
+  .is-current .wz .a-flash { animation: wz-flash var(--t, 900ms) ease-out var(--d, 0ms) both; }
+  .is-current .wz .a-w { animation: wz-w 700ms ease var(--d, 0ms) both; }
+  .is-current .wz .a-spin { animation: wz-spin var(--t, 2000ms) var(--ease-in-out) var(--d, 0ms) both; }
+  .is-current .wz .a-drain { animation: wz-drain var(--t, 3000ms) linear var(--d, 0ms) both; }
+  .is-current .wz .a-needle { animation: wz-needle var(--t, 1400ms) var(--ease-in-out) var(--d, 0ms) both; }
+  .is-current .wz .sweep2 { animation: wz-sweep var(--t, 2000ms) linear var(--d, 0ms) both; }
+  .is-current .wz .a-drone { animation: wz-drone var(--t, 2600ms) var(--ease-in-out) var(--d, 0ms) both; }
+  .is-current .wz .a-roadcell { animation: wz-roadcell 420ms ease var(--d, 0ms) both; }
+}
+.wz .a-spin { rotate: var(--r); }
+
+/* generic text-line placeholder (a paragraph drawn as bars) */
+.wz .txl { fill: var(--line-strong); }

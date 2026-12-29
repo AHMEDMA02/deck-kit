@@ -1,0 +1,17 @@
+{
+  "name": "Editorial",
+  "summary": "A printed magazine: warm paper, light serif headlines, hairline rules, folios and running heads.",
+  "fit": "history, law, humanities, policy, journalism, case studies, literature, ethics, storytelling talks",
+  "stage": "slides",
+  "mode": "light",
+  "cursors": "off",
+  "transition": "rise",
+  "timing": { "rise": 640 },
+  "hues": { "neutralHue": 70, "neutralTint": 1.6, "accentHue": 28, "peopleHues": [250, 160, 320, 100] },
+  "fonts": [
+    { "family": "Fraunces", "file": "Fraunces-Variable.woff2", "descriptors": "font-weight: 100 900;" },
+    { "family": "Fraunces", "file": "Fraunces-Italic-Variable.woff2", "style": "italic", "descriptors": "font-weight: 100 900;" },
+    { "family": "Instrument Sans", "file": "InstrumentSans-Variable.woff2", "descriptors": "font-weight: 400 700; font-stretch: 75% 100%;" },
+    { "family": "Geist Mono", "file": "GeistMono-Variable.woff2", "descriptors": "font-weight: 100 900;" }
+  ]
+}

@@ -1,0 +1,44 @@
+/* ===== Flow mode: every build-up step is visible; wide diagrams scroll sideways ===== */
+.flow-scroll { display: contents; }
+.mode-flow .flow-scroll { display: block; overflow-x: auto; overflow-y: hidden; margin: 0 calc(-1 * var(--pad-x)); padding: 0 var(--pad-x) 8px; overscroll-behavior-x: contain; }
+.mode-flow [data-step-only]:not(.on), .mode-flow [data-step-out]:not(.on) { opacity: 1; pointer-events: auto; }
+.mode-flow .actor { transition: none; }
+
+/* ===== Presenter window (?presenter) ===== */
+#pv { display: none; }
+.presenter #pv { display: block; }
+.presenter body { overflow: hidden; }
+.presenter #viewport {
+  left: 16px; top: 64px; right: auto; bottom: auto;
+  width: calc(64vw - 24px); height: calc((64vw - 24px) * 9 / 16);
+  border-radius: 12px; background: var(--canvas); box-shadow: 0 0 0 1px var(--line);
+}
+.presenter #dots, .presenter #trail, .presenter .hud, .presenter #progress, .presenter #notes, .presenter #ov-labels, .presenter .flabel { display: none !important; }
+.pv-top {
+  position: fixed; left: 0; right: 0; top: 0; height: 56px; z-index: 5;
+  display: flex; align-items: center; gap: 28px; padding: 0 16px;
+  border-bottom: 1px solid var(--line); background: var(--raised);
+}
+.pv-clock { display: flex; align-items: baseline; gap: 10px; }
+.pv-k { font: 500 13px/1.2 var(--font-mono); color: var(--ink-3); }
+.pv-time { font: 650 28px/1 var(--font-mono); color: var(--ink); background: none; border: 0; padding: 0; }
+button.pv-time { cursor: pointer; }
+.pv-time.late { color: var(--warn); }
+.pv-count { font: 600 20px/1 var(--font-mono); color: var(--ink-2); margin-left: auto; }
+.pv-ctl { display: flex; gap: 8px; }
+.pv-ctl .btn { --u: 0.7px; }
+.pv-next { position: fixed; left: calc(64vw + 8px); right: 16px; top: 64px; display: grid; gap: 8px; }
+.pv-next-box { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--canvas); box-shadow: 0 0 0 1px var(--line); }
+.pv-scale { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }
+.pv-end { display: grid; place-items: center; height: 100%; font: 500 18px var(--font-text); color: var(--ink-3); }
+.pv-notes { position: fixed; left: 16px; right: calc(36vw + 8px); top: calc(64px + (64vw - 24px) * 9 / 16 + 14px); bottom: 14px; overflow: auto; }
+.pv-notes-body { font: 400 21px/1.5 var(--font-text); color: var(--ink); margin-top: 8px; max-width: 80ch; }
+.pv-notes-body p + p { margin-top: 0.6em; }
+
+/* ===== Print: handout variant puts the speaker notes under each slide ===== */
+@media print {
+  .handout .frame { page: handout; height: auto; }
+  @page handout { size: 1920px 1480px; margin: 0; }
+  .presenter #pv { display: none; }
+}
+.mode-flow .flow-scroll > .stage { position: relative; inset: auto; margin: 0; }

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "themes/tactical/theme.css"
+        ],
+        "createdAt": "2026-11-11T07:59:58.237Z",
+        "reason": "Claude triage: both flagged rules (.panel L100, .L-ag-panel L147) set border-radius: 0 explicitly, overriding the kit's rounded base; the 3px top rule sits on square, notched plates by design"
+      }
+    ]
+  }
+}

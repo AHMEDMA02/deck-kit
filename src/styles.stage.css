@@ -1,0 +1,139 @@
+/* =====================================================================
+   Stage + cursor modes + pack hooks.
+   - html.stage-canvas: the original canvas (dot grid, flying camera).
+   - html.stage-slides: full-bleed slides; frames move, the camera cuts.
+   - html[data-cursors=off|point|full]: how much cursor theatre plays.
+   Packs (themes/<id>/theme.css) style everything under [data-pack=<id>].
+   ===================================================================== */
+
+/* ---------- Cursor modes ---------- */
+[data-cursors="off"] .actor,
+[data-cursors="off"] .selbox,
+[data-cursors="off"] .pin,
+[data-cursors="off"] #avatars,
+[data-cursors="off"] #trail { display: none !important; }
+[data-cursors="point"] .selbox { display: none !important; }
+/* Packs without cursors show the section's ideas as a list instead of cursor bubbles. */
+.L-sec-concepts, .L-sec-num { display: none; }
+[data-cursors="off"] .L-sec-concepts { display: grid; }
+[data-cursors="off"] .L-sec-model { display: none; }
+
+/* ---------- Slides stage ---------- */
+.stage-slides body { background: var(--stage-bg, var(--frame)); transition: background-color 300ms ease; }
+.stage-slides #dots, .stage-slides #trail { display: none; }
+.stage-slides .frame { box-shadow: none; }
+.stage-slides .frame.canvas-frame { background: var(--frame); }
+.stage-slides:not(.mode-flow) body:not(.overview) .sec-box,
+.stage-slides:not(.mode-flow) body:not(.overview) .flabel { display: none; }
+/* Only the current slide (and the one leaving) is visible outside the overview. */
+.stage-slides.mode-camera body:not(.overview) .frame:not(.is-shown):not(.is-leaving) { visibility: hidden; }
+.stage-slides .frame.is-shown { z-index: 2; }
+.stage-slides .frame.is-leaving { z-index: 1; pointer-events: none; }
+.stage-slides .frame.is-leaving > .fi { content-visibility: visible; }
+.stage-slides.mode-camera .fi { content-visibility: visible; }
+.stage-slides.mode-camera body:not(.overview) .frame:not(.is-shown):not(.is-leaving) > .fi { content-visibility: hidden; }
+
+/* HUD floats over the slide and sleeps while the presenter talks. */
+.stage-slides.mode-camera .hud,
+.stage-slides.mode-camera #progress { transition: opacity 260ms ease; }
+.stage-slides.mode-camera body:not(.hud-awake):not(.overview) .hud:not(:focus-within) { opacity: 0; }
+.stage-slides.mode-camera body:not(.hud-awake):not(.overview) #progress { opacity: var(--progress-idle, 0.5); }
+.stage-slides .hud-bottom { background: none; }
+.stage-slides .hud-btn { background: color-mix(in oklch, var(--frame) 82%, transparent); }
+
+/* ---------- Running chrome (packs choose what shows) ---------- */
+.chrome { display: none; }
+.stage-slides .chrome {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  display: block;
+  font: 500 var(--fs-label)/1 var(--font-chrome, var(--font-mono));
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.chrome > span { position: absolute; display: none; white-space: nowrap; }
+.chrome .ch-sec > span { display: none; }
+.chrome b { font-weight: inherit; color: var(--ink-2); }
+/* Title, section and closing slides carry no running chrome by default. */
+.frame[data-layout="title"] .chrome,
+.frame[data-layout="cover"] .chrome { display: none; }
+
+/* ---------- Statement ---------- */
+.L-statement { display: flex; flex-direction: column; justify-content: center; gap: 44px; height: 100%; }
+.L-st { max-width: 1560px; font-family: var(--font-display); font-weight: 650; line-height: 1.08; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.L-st b { color: var(--sel-text); font-weight: inherit; }
+.L-st-by { font: 500 30px/1.3 var(--font-text); color: var(--ink-2); }
+
+/* ---------- Cover ---------- */
+.frame[data-layout="cover"] > .fi { padding: 0; }
+.L-cover { position: absolute; inset: 0; }
+.L-cover-img, .L-cover-img .ph { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; border: 0; margin: 0; }
+.L-cover-img .ph img { width: 100%; height: 100%; object-fit: cover; }
+.L-cover-img::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, oklch(0.12 0.01 var(--hn) / 0.86) 0%, oklch(0.12 0.01 var(--hn) / 0.35) 45%, transparent 75%);
+}
+.L-cover-text { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 120px; display: grid; gap: 24px; max-width: 1400px; }
+.L-cover-t { font: 750 120px/0.95 var(--font-display); letter-spacing: -0.035em; color: oklch(0.98 0.005 var(--hn)); text-wrap: balance; }
+.L-cover-l { font: 400 38px/1.3 var(--font-text); color: oklch(0.92 0.008 var(--hn)); max-width: 1100px; text-wrap: pretty; }
+.L-cover-cr { position: absolute; right: var(--pad-x); bottom: 48px; color: oklch(0.86 0.01 var(--hn)); }
+
+/* ---------- Flow (phones) ---------- */
+.mode-flow .chrome { display: none !important; }
+.mode-flow .L-st { font-size: var(--fs-h1) !important; }
+.mode-flow .L-st-by { font-size: var(--fs-body); }
+.mode-flow .L-cover { position: relative; min-height: 70svh; }
+.mode-flow .L-cover-text { bottom: 40px; left: 20px; right: 20px; }
+.mode-flow .L-cover-t { font-size: var(--fs-display); }
+.mode-flow .L-cover-l { font-size: var(--fs-lead); }
+.mode-flow .L-cover-cr { bottom: 12px; right: 20px; }
+.mode-flow .L-sec-concepts { gap: 10px; }
+
+/* ---------- Print ---------- */
+@media print {
+  .stage-slides .frame { visibility: visible !important; transform: none !important; }
+  .stage-slides .fi { content-visibility: visible !important; }
+  .stage-slides body { background: var(--frame); }
+}
+
+/* ---------- Phones: one reset over every pack ----------
+   Packs size type in frame px for the 1920x1080 stage; on a phone the fluid
+   tokens win, so no pack can push text past the screen edge. */
+:root.mode-flow[data-pack] { --pad-x: 20px; --pad-top: 44px; --pad-bottom: 44px; }
+:root.mode-flow[data-pack] .ft,
+:root.mode-flow[data-pack] .L-qa-q,
+:root.mode-flow[data-pack] .L-q,
+:root.mode-flow[data-pack] .L-st,
+:root.mode-flow[data-pack] .L-cover-t { font-size: var(--fs-h1) !important; }
+:root.mode-flow[data-pack] .L-ag-title,
+:root.mode-flow[data-pack] .L-sec-title,
+:root.mode-flow[data-pack] .L-qq { font-size: var(--fs-display) !important; }
+:root.mode-flow[data-pack] .L-hero-1 { font-size: var(--fs-hero) !important; }
+:root.mode-flow[data-pack] .L-hero-2 { font-size: clamp(28px, 8vw, 44px) !important; }
+:root.mode-flow[data-pack] .L-hero-1::after { display: none; }
+:root.mode-flow[data-pack] .lead, :root.mode-flow[data-pack] .L-hero-sub { font-size: var(--fs-lead) !important; }
+:root.mode-flow[data-pack] .L-points > li { font-size: var(--fs-body) !important; padding: 8px 0 8px 34px !important; }
+:root.mode-flow[data-pack] .L-points > li::before { font-size: var(--fs-body) !important; top: 8px; }
+:root.mode-flow[data-pack] .L-foot,
+:root.mode-flow[data-pack] :is(.L-card-h, .L-node-h, .L-side-h, .L-tk-h, .L-tl-h) { font-size: var(--fs-h3) !important; }
+:root.mode-flow[data-pack] .L-stat-n { font-size: 48px !important; }
+:root.mode-flow[data-pack] .L-tk-n { font-size: 32px !important; }
+:root.mode-flow[data-pack] .L-sec-num { position: relative !important; inset: auto !important; font-size: 64px !important; line-height: 1 !important; }
+:root.mode-flow[data-pack] .L-sec-concepts { position: relative !important; inset: auto !important; width: auto !important; display: grid !important; grid-auto-flow: row !important; grid-template-columns: 1fr !important; gap: 10px !important; }
+:root.mode-flow[data-pack] .L-sec-concepts li { grid-template-columns: 1fr !important; padding: 10px 14px; }
+:root.mode-flow[data-pack] .L-sec-concepts li::before { display: none; }
+:root.mode-flow[data-pack] .L-sec-concepts b { font-size: var(--fs-body) !important; }
+:root.mode-flow[data-pack] .L-sec-concepts span { display: block !important; font-size: var(--fs-small) !important; }
+:root.mode-flow[data-pack] .L-ag-row { height: 48px !important; font-size: 17px !important; }
+:root.mode-flow[data-pack] .L-ag-row .n { font-size: 15px !important; }
+:root.mode-flow[data-pack] .L-ag-panel { width: auto !important; }
+:root.mode-flow[data-pack] .frame::before, :root.mode-flow[data-pack] .frame::after { display: none !important; }
+:root.mode-flow[data-pack] .flabel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; right: var(--pad-x); }
+:root.mode-flow[data-pack] .flabel { max-width: calc(100% - 2 * var(--pad-x)); }
+:root.mode-flow[data-pack] .flabel span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:root.mode-flow[data-pack] .L-meta dt { font-size: 12px !important; letter-spacing: 0.04em !important; }
+:root.mode-flow[data-pack] .L-meta > div { min-width: 0; }
+:root.mode-flow[data-pack] .L-qq { font-size: clamp(44px, 13vw, 84px) !important; }
+/* Cover without its photo yet: a dark plate so the overlaid text stays readable in any pack. */
+.L-cover-img .ph { background: oklch(0.26 calc(0.012 * var(--nk)) var(--hn)); color: oklch(0.86 0.01 var(--hn)); }
+.L-cover-img .ph .ph-label { color: oklch(0.86 0.01 var(--hn)); }
+:root[data-pack] .frame .L-cover-cr { color: oklch(0.88 0.01 var(--hn)); text-shadow: 0 1px 8px oklch(0 0 0 / 0.5); }

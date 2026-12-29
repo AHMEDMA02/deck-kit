@@ -1,0 +1,7 @@
+{
+  "name": "deck-kit-tools",
+  "private": true,
+  "description": "Verification tools for decks built with deck-kit (uses the installed Microsoft Edge)",
+  "type": "module",
+  "dependencies": { "playwright-core": "^1.56.1" }
+}
